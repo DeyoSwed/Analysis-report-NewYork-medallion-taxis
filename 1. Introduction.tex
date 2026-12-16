@@ -1,0 +1,28 @@
+\section{Introduction}
+%Introduction: This should include the goals of the analysis and a brief description of the data. It can also include any EDA or transformation you have performed on the data before commencing the work.
+This exploratory analysis aims to identify relevant factors that affect customer billing and utilization that are essential for descriptive and predictive analytics. Though rates are subject to change, the underlying payment schemes have likely remained consistent, providing valuable insights for analyzing average demand, revenue, and pricing predictions.
+
+New York legally mandates that only 13,587 yellow taxis operate in the city, each with an individual medallion attached. These vehicles can be either owned or leased by licensed garages. The iconic yellow taxis can pick up street hails anywhere within New York City's limits, encompassing all five boroughs (Staten Island, Brooklyn, Queens, Manhattan, and the Bronx). On the other hand, green taxis must abide by specific exclusion zones, such as above W110St/E 96th St in Manhattan1. Traditional street hailing involves signaling an on-duty driver from the side of the road, but nowadays, e-hailing through apps like Curb or Arro is also common.
+
+The Taxi \& Limousine Commission (TLC) has been collecting For-Hire Vehicle (FHV) data since 2015, although the data points have varied. For instance, drop-off time, date, and location were mandated to be included in the data in 2017, in addition to the already gathered pick-up information\cite{noauthor_tlc_nodate}. Taxi drivers, both yellow and green, are regulated to work a maximum of 10 hours within 24 hours and 60 hours per week. They may only pick up new customers if these time limits are within the limit, or they risk a \$200 fine. However, if a driver has already picked up a customer before exceeding the time limit and the ride duration spans over their limit, they will not be fined\cite{noauthor_fatigued_nodate}. The driver's pay is based on time, distance, and utilization. These rules do not necessarily affect customer fares but ensure that drivers of larger FHV companies are fairly compensated per trip and motivated to maximize utility. Although these regulations were put in place as of January 2019, a similar scheme may have existed previously\cite{noauthor_fatigued_nodate}.
+
+The payment system can be complex, with multiple variables impacting the total fare. Identifying the most relevant underlying factors contributing to customer billing is crucial for predictive analysis. The following factors, taken from the government website\cite{noauthor_taxis_2023}, are considered to potentially impact this analysis:
+
+\begin{itemize}
+\item \$3.00 initial charge.
+\item Plus 70 cents per 1/5 mile when traveling above 12mph or per 60 seconds in slow traffic or when the vehicle is stopped.
+\item Plus 50 cents MTA State Surcharge for all trips that end in New York City or Nassau, Suffolk, Westchester, Rockland, Dutchess, Orange, or Putnam Counties.
+\item Plus \$1.00 Improvement Surcharge.
+\item Plus \$1.00 overnight surcharge 8 pm to 6 am.
+\item Plus \$2.50 rush hour surcharge from 4 pm to 8 pm on weekdays, excluding holidays.
+\item Plus New York State Congestion Surcharge of \$2.50 (Yellow Taxi) that begins, ends, or passes through Manhattan south of 96th Street
+\item Plus tips and any tolls, including returns that driver must pay.
+\item There is no charge for extra passengers, luggage, bags, or paying by credit card.
+\item There is no extra charge for digital hailing.
+\item Rate \#01 - Standard City Rate, within the City limit to Nassau or Westchester.
+\item Rate \#02 - Standard City Rate, JFK Airport.
+\item Rate \#03 - Standard City Rate, Plus \$20.00 Newark Surcharge.
+\item Rate \#04 - Out of City Rate, The metered fare is double the amount from the City limits to your destination, Nassau or Westchester.
+\item Rate \#05 - Out of City Negotiated Flat Rate between the Driver and Passenger.
+\end{itemize}
+It is also important to note that the rates mentioned above are current as of 19 December 2022, though they still provide value to an analysis; solely depending on the rate amount would be insufficient in any predictive analysis when using older data. However, rates have likely compensated for inflation; it is probable that the underlying payment schemes for pick-up scenarios still have remained relatively consistent, given the past ten years. This is also confirmed in "The New York Times" that rates increased by an average of 23\% in 2022 from the last rate hike, which was in 2012.\cite{ley_new_2022} Considering also that the medallion system that limits the number of yellow taxis operating in the five boroughs of New York was first implemented in 1937.\cite{noauthor_taxis_2023} Further research on fare amount for 2016 could be done by sending a request to the NYC government.

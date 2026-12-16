@@ -1,0 +1,66 @@
+\section{DATA ANALYSIS}
+
+%Data Analysis: This section should cover the discussion and answers to the question asked in Task A.
+
+
+\subsection{Question 1}
+\textit{What is the average demand for taxis on the days of the week (i.e., daily trend). Which of the days has the highest and which lowest demand?}
+
+The prepared data set without weather anomalies were used to calculate the daily average, eliminating any skewed data resulting from weather anomalies. The data was first aggregated by date while counting the records for each date, adding this to a separate column called "demand". Then, the data was grouped by weekday and further aggregated by summing the demand for each record and dividing it by the frequency of each weekday in the data set. Ensuring that the data was accurately represented, considering that the frequency of weekdays is not uniform in January, as shown in the table:
+\begin{table}[H]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllllll}
+                & Mon. & Tue. & Wed. & Thu. & Fri. & Sat. & Sun. \\
+weather anomaly & 3      & 3       & 3         & 3        & 4      & 4        & 4      \\
+no anomaly      & 4      & 4       & 4         & 4        & 5      & 5        & 5     
+\end{tabular}%
+}
+\end{table}
+The consequence of not considering such occurrences would be that merely summing and averaging and then aggregating the sums of averages together would result in Fridays, Saturdays, and Sundays having an extra day of data; Not accurately answering the question; instead, considering this resulted in the following averages seen in Figure 2.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{images/Average_Demand_Day.png}
+\caption{Average demand per day}
+\end{figure}
+As shown in Figure 2, the daily average is 314,860 trips. The day with the highest demand was Saturday, with 331,127 trips, representing a 10.5\% increase in the number of trips. Conversely, Monday was the day with the lowest demand, with 299,593 trips.
+
+\subsection{Question 2}
+\textit{Which time of the day (morning, afternoon, evening, and night) is likely to be a peak period for the taxi's operation from the data?}
+
+A similar process for answering question 1 was used for this one also to prevent a record-breaking weather anomaly from further skewing the results; the impacted days were removed before averaging the demand per time of day. A new column was added, and data was aggregated while summarizing the count of "trips" of records in the data set. While again, determining that the occurrence of certain days of the week could impact the result; for example workday will have another pattern of demand vs. weekends. The day week was grouped and averaged with the frequency of occurrence in January, as represented in the table on question 1. The time was combined into a column of categorical data with the criteria as shown in the table.
+
+\begin{table}[H]
+\begin{tabular}{lll}
+                   & \textbf{From} & \textbf{To} \\
+\textbf{Morning}   & 06:00         & 12:00       \\
+\textbf{Afternoon} & 12:00         & 18:00       \\
+\textbf{Evening}   & 18:00         & 00:00       \\
+\textbf{Night}     & 00:00         & 06:00      
+\end{tabular}%
+
+\end{table}
+The averages for the different periods of the day are then displayed in figure 3.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{images/Average_Demand_Time.png}
+\caption{Average demand by time of day}
+\end{figure}
+
+In figure 3, we see that demand peaks at 106 061 trips in the evening, dropping down to 38 683 trips at night.
+
+\subsection{Question 3}
+\textit{On average, how much revenue was generated on the weekdays 
+and weekends for the business for the period covered in the dataset?}
+The previous questions referred to the usage amount, thus removing data impacted by the anomaly. However, this question referred to revenue generated on weekdays and weekends. The data set used to answer this was the one that was manually cleaned, i.e., only removed certain extremes. Similar methods were used in aggregating the data and grouping weekdays and weekends. A weekday is defined as Mon-Fri, and a weekend is Sat-Sun; the results in the table below is the weekly average for the month of January.
+
+\begin{table}[H]
+\begin{tabular}{l|r|r|}
+\cline{2-3}
+ & \multicolumn{1}{l|}{\textbf{Revenue (\$)}} & \multicolumn{1}{l|}{\textbf{percent of total}} \\ \hline
+\multicolumn{1}{|l|}{\textbf{Weekends}} & 6 852 764  & 36,26\% \\ \hline
+\multicolumn{1}{|l|}{\textbf{Weekdays}} & 12 045 617 & 63,74\% \\ \hline
+\multicolumn{1}{|l|}{\textbf{Total}}    & 18 898 381 &         \\ \hline
+\end{tabular}%
+\end{table}
+The average revenue per week generated over the period is 18 898 381 \$ with 36.26 \% 6 852 764\$ on weekends and 63.74\% 12 045 617\$ on weekdays generating on average 175.78\% more revenue than weekends.
