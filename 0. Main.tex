@@ -2,19 +2,18 @@
 
 \usepackage{booktabs} % For formal tables
 \usepackage{amssymb,amsmath,array}
-\usepackage[latin1]{inputenc}
-\usepackage{algorithm2e}
-\usepackage{algpseudocode}
-\usepackage{algorithm}
-\usepackage{hyperref}
-\usepackage{lipsum}
+\usepackage[utf8]{inputenc}
 \usepackage{graphicx}
-\usepackage{floatrow}
+\usepackage{float}
 
 
 \begin{document}
 \title{Analysis of New York's medallion (yellow) taxis}
 \author{Kristofer DeYoung}
+
+\begin{abstract}
+This report analyses the 10.9 million New York City yellow taxi trips recorded in January 2016. After cleaning meter, location and fare errors, it measures demand by day of the week and time of day, and revenue on weekdays and weekends. Saturday had the highest demand and Monday the lowest, and the evening was the busiest time of day. An average weekday brought in about 17\% more revenue than an average weekend day. A linear regression on fare amount and trip duration, trained on IQR-cleaned data, predicted the total amount paid with $R^2 = 0.937$ on the held-out test set and $R^2 = 0.982$ on a separate sample of 40 trips.
+\end{abstract}
 
 \maketitle
 

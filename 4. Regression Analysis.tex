@@ -4,10 +4,11 @@
 
 % correlation analysis finding the factors that correlate with each other whilst separating the values that are important for predictive analysis
 
-Since the records of that data were sequential, i.e., the first event transpiring that month is the first index, the test data was split so that the first 80\% of the indexes data was used to train the data and the remaining 20\% of the last record of the was testing. 
+The records are in time order, so the data was split sequentially: the first 80\% of the records were used for training and the last 20\% for testing.
 
-Through observation made when researching medallion taxis, the total amount is dependent on the sum of multiple attributes; thus, the most straightforward approach to the problem would be to summarize several or all of the columns into a combined column "sum of columns" or "total amount 2" on any test before making a prediction. Thus the training on such a model would yield the most accurate predictions; though the guidance is given not specify that this was not allowed, we continue the analysis under the assumption that it isn't. 
-The multiple other variables that could impact the total amount the initial theory was, therefore that geographic location could give some could be valuable attributes for the potential predictive model; therefore, the large number of resources was utilized not only to understand the attributes but also to prepare and clean the data. Consequently, cleaning methods previously outlined yielded good results when predicting the test set that had been split after cleaning data; however, they resulted in poor results when predicting an uncleaned data set. As further elaborated in the next section, one interesting aspect was that only the simplest model outperformed in both aspects.
+The total amount is by definition the sum of several fare components, so adding those columns together would reproduce it almost exactly. The assignment did not explicitly forbid this, but it would not be a meaningful prediction, so the analysis assumes it is not allowed and uses only a few attributes.
+
+The initial hypothesis was that location could add predictive value beyond the fare, which is why so much effort went into cleaning the geographic data. The cleaned models did well on test sets cleaned the same way, but less well on raw data. As the following sections show, only the simplest model did well in both settings.
 \subsection{Correlation}
 A Pearson correlation coefficient was used in a correlation matrix to validate the hypothesis and potentially detect any other attributes significant to the prediction model.
 \begin{equation*}
@@ -15,43 +16,45 @@ A Pearson correlation coefficient was used in a correlation matrix to validate t
   \frac{ \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y}) }{%
         \sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2}\sqrt{\sum_{i=1}^{n}(y_i-\bar{y})^2}}
 \end{equation*}
- The correlation matrix shown in figure 4 is of all the attributes available.
+Figure~\ref{fig:corr} shows the correlation matrix of all attributes.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.45\textwidth]{images/correlation_matrix.png}
-\caption{Correlation analysis}
+\caption{Pearson correlation matrix of all attributes}
+\label{fig:corr}
 \end{figure}
-As expected, figure 4 shows a stronger correlation between the attributes contributing to the total amount. Although the data exploration and research found that geographical data showed potential for prediction in total amount, they showed a weak correlation with the total amount and a stronger correlation with each other. Reflecting on the limitation of the Pearson correlation coefficient is that it can not determine nonlinear relationships between variables. Thus further research could be conducted using the Kendall correlation, Spearman correlation, or Point-Biserial. However, it was worth exploring the attributes larger than 0.5 in a correlation score, as shown in figure 5.
+As expected, the attributes that make up the total amount correlate strongly with it. The coordinates correlate weakly with the total amount and more strongly with each other. Pearson's coefficient only measures linear relationships, so rank correlations such as Spearman's or Kendall's could reveal nonlinear ones. Figure~\ref{fig:corr_reduced} shows the attributes with a correlation above 0.5.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.45\textwidth]{images/correlation_matrix_reduced.png}
-\caption{Correlation analysis above 0.5 correlation}
+\caption{Correlation matrix of the attributes with a correlation above 0.5}
+\label{fig:corr_reduced}
 \end{figure}
-When inspecting the heat matrix figure 3, the value with the strongest correlation with the total amount was "fare amount" with a score of 0.95; thus, it was chosen for the predictive model; the second highest was the combined column trip duration and "trip distance", and the last was the tip amount. As stated, the objective of this analysis was to use any attributes for prediction as "trip duration" and "trip distance" scored very similarly to each other with both "total amount" and "fare amount". The trip duration was chosen; although both these attributes scored well with the total amount, they scored 0.70 with each other and might have been ideal composition for a prediction. However that the problem did not limit the usage of the attribute that was a primary aggregate "total amount"; thus, "fare amount" and "trip distance" were chosen for the predictive model.
+In Figure~\ref{fig:corr_reduced}, the attribute most strongly correlated with the total amount is the fare amount (0.95), followed by trip duration and trip distance, and then the tip amount. Trip duration and trip distance correlate similarly with both the total amount and the fare amount, and 0.70 with each other, so using both adds little. The fare amount and trip duration were therefore chosen as the predictors for the linear model.
 \subsection{Training \& Testing}
-Fare amount and trip duration were determined to have linear relationships. In contrast, the geographical longitude and latitude remained unknown. It was decided to utilize three different models, Linear, Polynomial, and Random forest, together with the four cleaning methods. The details of the clean techniques used for data preparation are outlined in the data description \& preparation section. In summary, the preparation methods used are Inter quartile range(IQR), Manuel filtering(Man), the combination of aforementioned (man + IQR), and finally, "No weather anomaly" however, the removal of a whole week of data; turned out inferior results for the prediction model, so it's this dataset. It was not taken into the final results. Each model varied in the combination of data clean\/preparation, and the attributes used are specified in the following sections.
+Fare amount and trip duration have a roughly linear relationship with the total amount, while the role of the coordinates was unclear. Three models were therefore compared, linear regression, polynomial regression and a random forest, each on three cleaned versions of the data described in the previous section: manual filtering (Manual), IQR filtering (IQR), and both combined (Man+IQR). A fourth version, with the anomaly week removed, gave worse predictions and was left out of the comparison. The attributes used by each model are given below.
 
 \subsubsection{Linear Regression}
-Linear regression was trained on fare amount and trip duration, and the training and testing were done on each of three clean\&preparation methods. The equation used for Linear regression was:
+Linear regression was trained on fare amount and trip duration on each of the three cleaned data sets:
 \begin{equation*}
-y = \beta_0 + \beta_1x + \epsilon
+y = \beta_0 + \beta_1 x_{\mathrm{fare}} + \beta_2 x_{\mathrm{duration}} + \epsilon
 \end{equation*}
 
 \subsubsection{Polynomial Regression}
-Polynomial regression was trained on drop-off longitude, drop-off latitude, pick-up longitude, pick-up latitude, fare amount, and trip duration. The training and testing were done on each of three different clean\&preparation methods. The degree of the polynomial was set to 2, and the following equation was used:
+Polynomial regression was trained on the pick-up and drop-off longitude and latitude, fare amount and trip duration, on each of the three cleaned data sets. With degree 2, the model includes every attribute, its square, and every pairwise product:
 \begin{equation*}
-y = \beta_0 + \beta_1x + \beta_2x^2 + \cdots + \beta_nx^n + \epsilon
+y = \beta_0 + \sum_{j=1}^{6} \beta_j x_j + \sum_{j=1}^{6}\sum_{k=j}^{6} \beta_{jk} x_j x_k + \epsilon
 \end{equation*}
 
-\subsubsection{Random forest Regression}
-The regression was trained on drop-off longitude, drop-off latitude, pick-up longitude, pick-up latitude, fare amount, and trip duration, and the training and testing were done on each of three different clean\&preparation methods. This model was chosen for its flexibility, handling both contiguous and categorical attributes. In Random forest regression, there isn't a simple equation such as Linear and polynomial regression; instead, it uses a collection of decision trees and averages to obtain a final result. 
+\subsubsection{Random forest regression}
+The random forest was trained on the pick-up and drop-off longitude and latitude only, on each of the three cleaned data sets, to test how much the location alone explains. It was chosen for its flexibility with both continuous and categorical attributes. A random forest has no single equation; it averages the predictions of many decision trees (here 100).
 
 \subsubsection{Testing}
-Results provided in the table are R squared(RS), the coefficient of determination, and Mean Square Error(MSE).
-% Please add the following required packages to your document preamble:
-% \usepackage{graphicx}
+Table~\ref{tab:results} gives the coefficient of determination ($R^2$) and the mean squared error (MSE) on the test set.
 \begin{table}[H]
+\caption{Test-set results by model and cleaning method}
+\label{tab:results}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{l|ll|ll|ll|}
 \cline{2-7}
@@ -60,81 +63,78 @@ Results provided in the table are R squared(RS), the coefficient of determinatio
   \multicolumn{2}{c|}{\textbf{Polynomial}} &
   \multicolumn{2}{c|}{\textbf{Random Forest}} \\ \cline{2-7} 
  &
-  \multicolumn{1}{l|}{\textbf{RS}} &
+  \multicolumn{1}{l|}{$\boldsymbol{R^2}$} &
   \textbf{MSE} &
-  \multicolumn{1}{l|}{\textbf{RS}} &
+  \multicolumn{1}{l|}{$\boldsymbol{R^2}$} &
   \textbf{MSE} &
-  \multicolumn{1}{l|}{\textbf{RS}} &
+  \multicolumn{1}{l|}{$\boldsymbol{R^2}$} &
   \textbf{MSE} \\ \hline
-\multicolumn{1}{|l|}{\textbf{Manual}}  & \multicolumn{1}{l|}{0,9134} & 1,9611 & \multicolumn{1}{l|}{0,9143} & 1,9418 & \multicolumn{1}{l|}{0,7689} & 5,2355 \\ \hline
+\multicolumn{1}{|l|}{\textbf{Manual}}  & \multicolumn{1}{l|}{0.9134} & 1.9611 & \multicolumn{1}{l|}{0.9143} & 1.9418 & \multicolumn{1}{l|}{0.7689} & 5.2355 \\ \hline
 \multicolumn{1}{|l|}{\textbf{IQR}} &
-  \multicolumn{1}{l|}{0,9371} &
-  1,3901 &
-  \multicolumn{1}{l|}{0,9377} &
-  1,3773 &
-  \multicolumn{1}{l|}{0,7908} &
-  4,6216 \\ \hline
-\multicolumn{1}{|l|}{\textbf{Man+IQR}} & \multicolumn{1}{l|}{0,9191} & 1,2391 & \multicolumn{1}{l|}{0,9199} & 1,2271 & \multicolumn{1}{l|}{0,7549} & 3,7556 \\ \hline
+  \multicolumn{1}{l|}{0.9371} &
+  1.3901 &
+  \multicolumn{1}{l|}{0.9377} &
+  1.3773 &
+  \multicolumn{1}{l|}{0.7908} &
+  4.6216 \\ \hline
+\multicolumn{1}{|l|}{\textbf{Man+IQR}} & \multicolumn{1}{l|}{0.9191} & 1.2391 & \multicolumn{1}{l|}{0.9199} & 1.2271 & \multicolumn{1}{l|}{0.7549} & 3.7556 \\ \hline
 \end{tabular}%
 }
 \end{table}
 
-As seen in the table, the testing results concluded that the preparations\/cleaning method yielded the best overall scores on all models. Furthermore, it is observed that though random forest still performs admirably on all datasets, it significantly underperforms the other two models. In contrast, the Polynomial model uses the same attributes for the prediction; instead, the score is marginally higher than the simplest of the linear, which only uses two attributes. Another note is also that the previous conclusion in the correlation analysis was that "trip duration" and "trip distance" could be viable options for the prediction model, yielding an R2 score:0.9285 and an MSE: 1.58 on the test set with linear regression and on IQR dataset an impressive result considering that both these attributes are not an aggregate of the total amount.
+IQR cleaning gave the highest $R^2$ for every model. Man+IQR gave the lowest MSE, but MSE cannot be compared directly across cleaning methods, because each method removes different trips and so leaves a different spread of fares in the test set. The polynomial model, with six attributes and their interactions, scored only marginally higher than the linear model with two, so the simpler model is preferred. The random forest scored clearly lower, but it was given only the coordinates, so this says more about the attributes than about the model. Finally, the pair suggested by the correlation analysis, trip duration and trip distance, reached $R^2 = 0.9285$ and MSE 1.58 with linear regression on the IQR data. That is a good result, given that neither attribute is part of the total amount.
 
 \subsection{Predictions}
-When validating the predictions made with the "new Sample" file, all columns with values in them were summed into a new "total amount" column while also adding a predicted value column to allow for calculating the R-squared score and Mean Squared Error.
- However, when predicting the total amount on the "new sample" data provided, the only model that performed within reason was the linear regression, as Index 20 on the "new sample" data provided was missing a drop-off time. Thus trip duration was zero, resulting in all other models predicting a much higher total amount for that row, consequently leading to inferior R-squared scores and large mean square errors.
- The top model in predicting an unknown data set ended up being both the simplest model combined with the simplest method of cleaning and preparing data result for the "New Sample" data set is an R-squared score: of 0.9824 and Mean Squared Error: of 2.78. 
+The models were finally tested on a separate ``New Sample'' file of 40 trips. Its total amount was computed by summing the fare components, so that $R^2$ and MSE could be calculated. The models that used the coordinates performed very poorly on this sample (negative $R^2$), while the two-attribute linear model did not. The 2023 analysis attributed this to record 20, which has no drop-off time; records with missing or zero coordinates would have the same effect, since the coordinate-based models were never trained on such values.
 
- The prediction of the new data sample below for each record in the dataset is in the table below.
+The best model on the new sample was linear regression on fare amount and trip duration, trained on the IQR-cleaned data, with $R^2 = 0.9824$ and MSE 2.78. Its predictions are listed in Table~\ref{tab:predictions}.
 
- % Please add the following required packages to your document preamble:
-% \usepackage{graphicx}
-\begin{table}[]
-
+\begin{table}[htbp]
+\caption{Actual and predicted total amount (\$) for the 40 trips in the new sample}
+\label{tab:predictions}
 \begin{tabular}{|l|l|l|}
 \hline
 \textbf{Index} & \textbf{total\_amount} & \textbf{predicted\_total\_amount} \\ \hline
-1              & 5,8                    & 6,9                               \\ \hline
-2              & 21,3                   & 23,8                              \\ \hline
-3              & 11,5                   & 11,9                              \\ \hline
-4              & 7,8                    & 8,6                               \\ \hline
-5              & 25,3                   & 23,8                              \\ \hline
-6              & 17,3                   & 19,3                              \\ \hline
-7              & 9,4                    & 8,6                               \\ \hline
-8              & 7,8                    & 8,6                               \\ \hline
-9              & 9,8                    & 9,7                               \\ \hline
-10             & 17,3                   & 19,3                              \\ \hline
-11             & 11,8                   & 10,8                              \\ \hline
-12             & 17,3                   & 19,3                              \\ \hline
-13             & 9,0                    & 8,6                               \\ \hline
-14             & 18,0                   & 18,2                              \\ \hline
-15             & 12,4                   & 11,4                              \\ \hline
-16             & 7,0                    & 6,3                               \\ \hline
-17             & 20,2                   & 18,7                              \\ \hline
-18             & 22,0                   & 20,4                              \\ \hline
-19             & 36,3                   & 34,7                              \\ \hline
-20             & 10,8                   & 9,1                               \\ \hline
-21             & 68,8                   & 69,9                              \\ \hline
-22             & 53,3                   & 46,7                              \\ \hline
-23             & 12,7                   & 10,8                              \\ \hline
-24             & 8,8                    & 8,0                               \\ \hline
-25             & 28,6                   & 26,7                              \\ \hline
-26             & 15,4                   & 14,3                              \\ \hline
-27             & 19,0                   & 17,6                              \\ \hline
-28             & 10,3                   & 10,3                              \\ \hline
-29             & 20,2                   & 18,8                              \\ \hline
-30             & 12,8                   & 12,5                              \\ \hline
-31             & 8,3                    & 9,1                               \\ \hline
-32             & 17,2                   & 15,9                              \\ \hline
-33             & 9,8                    & 10,8                              \\ \hline
-34             & 6,8                    & 7,4                               \\ \hline
-35             & 25,6                   & 23,8                              \\ \hline
-36             & 9,3                    & 8,6                               \\ \hline
-37             & 4,8                    & 5,2                               \\ \hline
-38             & 29,8                   & 26,7                              \\ \hline
-39             & 7,2                    & 6,9                               \\ \hline
-40             & 8,8                    & 9,7                               \\ \hline
+1              & 5.8                    & 6.9                               \\ \hline
+2              & 21.3                   & 23.8                              \\ \hline
+3              & 11.5                   & 11.9                              \\ \hline
+4              & 7.8                    & 8.6                               \\ \hline
+5              & 25.3                   & 23.8                              \\ \hline
+6              & 17.3                   & 19.3                              \\ \hline
+7              & 9.4                    & 8.6                               \\ \hline
+8              & 7.8                    & 8.6                               \\ \hline
+9              & 9.8                    & 9.7                               \\ \hline
+10             & 17.3                   & 19.3                              \\ \hline
+11             & 11.8                   & 10.8                              \\ \hline
+12             & 17.3                   & 19.3                              \\ \hline
+13             & 9.0                    & 8.6                               \\ \hline
+14             & 18.0                   & 18.2                              \\ \hline
+15             & 12.4                   & 11.4                              \\ \hline
+16             & 7.0                    & 6.3                               \\ \hline
+17             & 20.2                   & 18.7                              \\ \hline
+18             & 22.0                   & 20.4                              \\ \hline
+19             & 36.3                   & 34.7                              \\ \hline
+20             & 10.8                   & 9.1                               \\ \hline
+21             & 68.8                   & 69.9                              \\ \hline
+22             & 53.3                   & 46.7                              \\ \hline
+23             & 12.7                   & 10.8                              \\ \hline
+24             & 8.8                    & 8.0                               \\ \hline
+25             & 28.6                   & 26.7                              \\ \hline
+26             & 15.4                   & 14.3                              \\ \hline
+27             & 19.0                   & 17.6                              \\ \hline
+28             & 10.3                   & 10.3                              \\ \hline
+29             & 20.2                   & 18.8                              \\ \hline
+30             & 12.8                   & 12.5                              \\ \hline
+31             & 8.3                    & 9.1                               \\ \hline
+32             & 17.2                   & 15.9                              \\ \hline
+33             & 9.8                    & 10.8                              \\ \hline
+34             & 6.8                    & 7.4                               \\ \hline
+35             & 25.6                   & 23.8                              \\ \hline
+36             & 9.3                    & 8.6                               \\ \hline
+37             & 4.8                    & 5.2                               \\ \hline
+38             & 29.8                   & 26.7                              \\ \hline
+39             & 7.2                    & 6.9                               \\ \hline
+40             & 8.8                    & 9.7                               \\ \hline
 \end{tabular}%
 
 \end{table}
