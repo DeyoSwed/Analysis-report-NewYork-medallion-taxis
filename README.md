@@ -28,7 +28,7 @@ The revised paper also corrects two other descriptions:
 
 ## Keeping the paper in sync with Overleaf
 
-`paper/` is a [git subtree](https://www.atlassian.com/git/tutorials/git-subtree) of [DeyoSwed/Analysis-of-New-York-s-medallion-yellow-taxis](https://github.com/DeyoSwed/Analysis-of-New-York-s-medallion-yellow-taxis), the repo the Overleaf project is linked to.
+`paper/` is a [git subtree](https://www.atlassian.com/git/tutorials/git-subtree) of `DeyoSwed/Analysis-of-New-York-s-medallion-yellow-taxis`, the private repo the Overleaf project is linked to.
 
 ```bash
 ./sync-paper.sh pull   # after Overleaf > Menu > GitHub > Push changes
