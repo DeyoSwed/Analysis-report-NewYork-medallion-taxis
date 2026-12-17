@@ -1,0 +1,82 @@
+\section{Data Analysis}
+
+%Data Analysis: This section should cover the discussion and answers to the question asked in Task A.
+
+
+\subsection{Question 1}
+\textit{What is the average demand for taxis on the days of the week (i.e., daily trend). Which of the days has the highest and which lowest demand?}
+
+The daily averages were calculated on the data set with the anomaly week removed, so the blizzard does not distort them. The trips were first counted per date (``demand''). The demand was then summed per day of the week and divided by the number of times that day occurs in the data, since the days of the week do not occur equally often in January (Table~\ref{tab:daycount}).
+\begin{table}[H]
+\caption{Number of times each day of the week occurs in the data}
+\label{tab:daycount}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllllll}
+                & Mon. & Tue. & Wed. & Thu. & Fri. & Sat. & Sun. \\
+Anomaly week removed & 3      & 3       & 3         & 3        & 4      & 4        & 4      \\
+Full month & 4      & 4       & 4         & 4        & 5      & 5        & 5     
+\end{tabular}%
+}
+\end{table}
+Without this correction, Fridays, Saturdays and Sundays would each get an extra day of data and look busier than they are. The corrected averages are shown in Figure~\ref{fig:demand_day}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{images/Average_Demand_Day.png}
+\caption{Average number of trips by day of the week}
+\label{fig:demand_day}
+\end{figure}
+As Figure~\ref{fig:demand_day} shows, the daily average is 314 860 trips. Saturday had the highest demand, with 331 127 trips: 5.2\% above the daily average and 10.5\% above Monday, the day with the lowest demand at 299 593 trips.
+
+\subsection{Question 2}
+\textit{Which time of the day (morning, afternoon, evening, and night) is likely to be a peak period for the taxi's operation from the data?}
+
+The same approach as in Question 1 was used, again on the data with the anomaly week removed. Each trip was assigned a time of day based on its pick-up time (Table~\ref{tab:timeofday}), the trips were counted per date and time of day, and the counts were averaged over the days in the data.
+
+\begin{table}[H]
+\caption{Time-of-day categories}
+\label{tab:timeofday}
+\begin{tabular}{lll}
+                   & \textbf{From} & \textbf{To} \\
+\textbf{Morning}   & 06:00         & 12:00       \\
+\textbf{Afternoon} & 12:00         & 18:00       \\
+\textbf{Evening}   & 18:00         & 00:00       \\
+\textbf{Night}     & 00:00         & 06:00      
+\end{tabular}%
+
+\end{table}
+The averages for each time of day are shown in Figure~\ref{fig:demand_time}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{images/Average_Demand_Time.png}
+\caption{Average number of trips by time of day}
+\label{fig:demand_time}
+\end{figure}
+
+Demand peaks in the evening, with 106 061 trips on an average day, and is lowest at night, with 38 683 trips.
+
+\subsection{Question 3}
+\textit{On average, how much revenue was generated on the weekdays 
+and weekends for the business for the period covered in the dataset?}
+The previous questions measured usage, so the anomaly week was removed. For revenue, the manually cleaned data set was used with every day of January kept. The total amount paid was summed for each calendar day and then averaged over the 21 weekdays (Monday to Friday) and the 10 weekend days (Saturday and Sunday) in January 2016 (Table~\ref{tab:revenue}).
+
+\begin{table}[H]
+\caption{Revenue on weekdays and weekends, January 2016}
+\label{tab:revenue}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+ & \textbf{Per day (\$)} & \textbf{Typical week (\$)} & \textbf{Share of week} \\
+\midrule
+Weekdays (5 days) & 3 699 562 & 18 497 811 & 74.5\% \\
+Weekend (2 days)  & 3 164 135 &  6 328 269 & 25.5\% \\
+\midrule
+Total             &           & 24 826 080 & 100\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+An average weekday brought in \$3.70 million, 16.9\% more than an average weekend day (\$3.16 million). Over a typical week, the five weekdays generated about \$18.5 million (74.5\%) and the weekend \$6.3 million (25.5\%), \$24.8 million in total. The blizzard fell on the weekend of 23--24 January, which lowers the weekend average, so the true gap in a normal week is probably smaller.
+
+\paragraph{Correction (2026)} The version of this report submitted in 2023 gave weekday revenue as \$12.0 million and weekend revenue as \$6.9 million per week. Those figures came from a coding error: the notebook grouped trips by day of the \emph{month} (1--4 January against 5--6 January) instead of day of the week. The figures above come from the same notebook's per-day calculation.
